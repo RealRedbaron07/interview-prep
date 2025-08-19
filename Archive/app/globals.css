@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Your theme colors */
+    --background: 224 39% 18%;      /* Dark blue background */
+    --foreground: 262 31% 85%;      /* Light purple text */
+    
+    --card: 224 39% 28%;            /* Slightly lighter dark blue for cards */
+    --card-foreground: 262 31% 85%; /* Light purple text on cards */
+    
+    --popover: 224 39% 28%;
+    --popover-foreground: 262 31% 85%;
+    
+    --primary: 262 31% 76%;         /* Light purple for buttons/accents */
+    --primary-foreground: 224 39% 18%; /* Dark blue text on light purple */
+    
+    --secondary: 224 39% 35%;       /* Medium dark blue */
+    --secondary-foreground: 262 31% 85%;
+    
+    --muted: 224 39% 25%;
+    --muted-foreground: 262 31% 70%;
+    
+    --accent: 262 31% 76%;
+    --accent-foreground: 224 39% 18%;
+    
+    --border: 224 39% 40%;
+    --input: 224 39% 35%;
+    --ring: 262 31% 76%;
+    --radius: 0.5rem;
+  }
+  
+  /* Override any white/gray backgrounds */
+  body, html {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Crimson Pro', serif !important;
+  }
+}
+
+@layer components {
+  /* Force all backgrounds to use theme */
+  .bg-white {
+    @apply bg-card !important;
+  }
+  
+  .bg-gray-50 {
+    @apply bg-background !important;
+  }
+  
+  .bg-gray-100 {
+    @apply bg-muted !important;
+  }
+  
+  /* Force all text to use theme */
+  .text-gray-900, .text-black {
+    @apply text-foreground !important;
+  }
+  
+  .text-gray-600 {
+    @apply text-muted-foreground !important;
+  }
+  
+  .text-gray-500 {
+    @apply text-muted-foreground !important;
+  }
+  
+  /* Force all borders to use theme */
+  .border-gray-200 {
+    @apply border-border !important;
+  }
+}
